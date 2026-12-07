@@ -4,7 +4,7 @@ After=network.target
 
 [Service]
 Type=simple
-User=alexander
+User=filelab
 WorkingDirectory=/home/alexander/filelab-40
 ExecStart=/usr/bin/node /home/alexander/filelab-40/src/worker.mjs
 Environment=NODE_ENV=production
