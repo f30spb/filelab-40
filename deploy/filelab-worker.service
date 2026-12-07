@@ -1,0 +1,16 @@
+[Unit]
+Description=FileLab-40 Background Worker
+After=network.target
+
+[Service]
+Type=simple
+User=alexander
+WorkingDirectory=/home/alexander/filelab-40
+ExecStart=/usr/bin/node /home/alexander/filelab-40/src/worker.mjs
+Environment=NODE_ENV=production
+Environment=FILELAB_RECOVER=1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+{
+  "conflicts": [
+    {
+      "resource": "CPU",
+      "id1": "A",
+      "id2": "B",
+      "start": 5,
+      "end": 10
+    }
+  ],
+  "resources": [
+    {
+      "resource": "CPU",
+      "maxConcurrent": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "filelab-40",
+  "version": "1.0.0",
+  "description": "Поиск конфликтующих интервалов использования ресурсов. Курсовая работа, тема №40.",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "worker": "node src/worker.mjs",
+    "test": "node --test tests/conflicts.test.mjs"
+  },
+  "keywords": [
+    "csv",
+    "intervals",
+    "conflicts",
+    "filelab"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileLab-40</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>FileLab-40</h1>
+            <p>Поиск конфликтующих интервалов ресурсов</p>
+            <div id="server-status" role="status">
+                Проверка соединения с сервером...
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Новое задание</h2>
+
+            <p>
+                Загрузите CSV-файл для поиска пересекающихся
+                интервалов использования ресурсов.
+            </p>
+
+            <form id="upload-form">
+                <label for="csv-file">Выберите CSV-файл</label>
+
+                <input
+                    type="file"
+                    id="csv-file"
+                    name="files"
+                    accept=".csv"
+                    required
+                >
+
+                <p class="hint">
+                    Максимальный размер файла: 10 МиБ.
+                </p>
+
+                <button type="submit" id="submit-button">
+                    Обработать файл
+                </button>
+            </form>
+
+            <div id="upload-message" role="status"></div>
+        </section>
+
+        <section class="card">
+            <h2>Текущее задание</h2>
+
+            <div id="current-job" aria-live="polite">
+                Задание пока не выбрано.
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>История заданий</h2>
+                <button type="button" id="refresh-button">
+                    Обновить
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Идентификатор</th>
+                            <th>Файл</th>
+                            <th>Статус</th>
+                            <th>Дата создания</th>
+                            <th>Результат</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobs-table">
+                        <tr>
+                            <td colspan="5">
+                                Загрузка истории заданий...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        FileLab-40 | Курсовая работа | Тема №40
+    </footer>
+</body>
+</html>
