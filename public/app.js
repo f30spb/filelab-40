@@ -79,7 +79,9 @@ function formatDate(value) {
         return '—';
     }
 
-    return new Date(value).toLocaleString('ru-RU');
+    return new Date(value).toLocaleString('ru-RU', {
+        timeZoneName: 'short'
+    });
 }
 
 function createStatus(state) {
@@ -291,12 +293,20 @@ uploadForm.addEventListener('submit', async event => {
             body: formData
         });
 
-        const data = await response.json();
+        if (response.status === 413) {
+            throw new Error('Размер файла превышает 10 МиБ.');
+        }
+
+        const data = await response.json().catch(() => null);
 
         if (!response.ok) {
             throw new Error(
-                translateError(data.error || 'Ошибка загрузки файла')
+                translateError(data?.error || `Ошибка HTTP ${response.status}`)
             );
+        }
+
+        if (!data?.id) {
+            throw new Error('Некорректный ответ сервера');
         }
 
         clearTimeout(pollTimer);
